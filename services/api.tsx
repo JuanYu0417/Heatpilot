@@ -21,26 +21,31 @@ const findPlace = async (city: string): Promise<Place> => {
     throw new Error("No location set");
   }
 
-  const response = await fetch(
+  try {
+    const response = await fetch(
     `${GEOCODING_URL}?name=${encodeURIComponent(name)}&count=1&format=json`
   );
 
-  if (!response.ok) {
+    if (!response.ok) {
     throw new Error("Failed to look up location");
   }
 
-  const data = await response.json();
-  const place = data.results?.[0];
+    const data = await response.json();
+    const place = data.results?.[0];
 
-  if (!place) {
+    if (!place) {
     throw new Error(`Location "${name}" not found`);
   }
 
-  return {
+    return {
     latitude: place.latitude,
     longitude: place.longitude,
     timezone: place.timezone ?? "auto",
-  };
+    };
+  }catch (error) {
+    console.error("Geocoding error:", error);
+    throw error;
+  }
 };
 
 export const getWeather = async (

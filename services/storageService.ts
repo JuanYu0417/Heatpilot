@@ -1,3 +1,5 @@
+// This code was written and improved with AI assistance.
+
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // Settings data structure
